@@ -1,13 +1,12 @@
 import hashlib
 import hmac
 import secrets
-from datetime import timedelta
+import time
 
 import jwt
 
 from app.core.config import settings
 from app.core.exceptions import AppError
-from app.core.time import now
 
 PBKDF2_ITERATIONS = 100_000
 ALGORITHM = "HS256"
@@ -33,13 +32,13 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 
 def create_token(user_id: int, role: str) -> str:
-    issued_at = now()
-    expires_at = issued_at + timedelta(minutes=settings.TOKEN_EXPIRE_MINUTES)
+    # iat/exp 使用真实 UTC 时间戳，避免服务器时区（如容器 UTC）导致 naive 北京时间被误判为未来
+    issued_at = int(time.time())
     payload = {
         "sub": str(user_id),
         "role": role,
-        "iat": int(issued_at.timestamp()),
-        "exp": int(expires_at.timestamp()),
+        "iat": issued_at,
+        "exp": issued_at + settings.TOKEN_EXPIRE_MINUTES * 60,
     }
     return jwt.encode(payload, settings.JWT_SECRET, algorithm=ALGORITHM)
 
