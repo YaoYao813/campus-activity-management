@@ -1,0 +1,10 @@
+:root {
+  --ch-primary: #2f6fed;
+  --ch-bg: #f5f7fb;
+  --ch-card-bg: #ffffff;
+  --ch-text: #1f2a44;
+  --ch-text-secondary: #6b7280;
+  --ch-border: #e5e7eb;
+  --ch-header-height: 60px;
+  --ch-content-padding: 20px;
+}
