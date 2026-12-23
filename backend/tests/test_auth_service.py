@@ -1,3 +1,5 @@
+import time
+
 import pytest
 
 from app.core.constants import ErrorCode
@@ -20,6 +22,8 @@ def test_token_roundtrip():
     payload = decode_token(token)
     assert payload["sub"] == "7"
     assert payload["role"] == "student"
+    assert abs(payload["iat"] - int(time.time())) <= 5
+    assert payload["exp"] > payload["iat"]
     with pytest.raises(AppError) as exc:
         decode_token(token + "broken")
     assert exc.value.code == ErrorCode.UNAUTHORIZED
