@@ -72,8 +72,10 @@ test('核心流程二：新建发布 → 报名 → 签到 → 统计 → 重复
   // 5. 再次调用签到接口验证重复签到返回 40905
   const token = await page.evaluate(() => localStorage.getItem('campus_hub_token'))
   const headers = { Authorization: `Bearer ${token}` }
+  // 本地默认走 Vite 代理（相对路径）；线上可用 E2E_API_URL 指定后端地址
+  const apiBase = (process.env.E2E_API_URL || '').replace(/\/$/, '')
   const rosterResp = await request.get(
-    `/api/v1/activities/${activityId}/registrations?keyword=student1`,
+    `${apiBase}/api/v1/activities/${activityId}/registrations?keyword=student1`,
     { headers }
   )
   expect(rosterResp.ok()).toBeTruthy()
@@ -82,7 +84,7 @@ test('核心流程二：新建发布 → 报名 → 签到 → 统计 → 重复
   expect(rosterBody.data.total).toBe(1)
   const registrationId = rosterBody.data.items[0].registration_id
 
-  const duplicate = await request.post('/api/v1/checkins', {
+  const duplicate = await request.post(`${apiBase}/api/v1/checkins`, {
     headers,
     data: { registration_id: registrationId },
   })

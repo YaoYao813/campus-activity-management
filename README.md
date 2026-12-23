@@ -5,7 +5,10 @@
 **题目类别**：题目Ⅰ · 完整型（1 个核心业务领域、3 个相互关联模块、2 条完整核心流程、在线可访问）
 
 - 仓库地址：https://github.com/YaoYao813/campus-activity-management
-- 在线地址：【部署完成后更新为线上 URL】
+- 在线地址（前端）：https://campushub-web-x6bm.onrender.com
+- 后端 API：https://campushub-api-25is.onrender.com/api/v1 （健康检查：`/api/v1/health`）
+- 数据库：TiDB Cloud Serverless（MySQL 兼容，AWS Tokyo）
+- 部署平台：Render（后端 Docker Web Service + 前端 Static Site，蓝图见 `render.yaml`）
 
 ## 技术栈
 

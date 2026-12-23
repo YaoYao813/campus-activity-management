@@ -27,8 +27,18 @@
 - 前端单元测试覆盖：活动展示状态推导、状态标签、报名按钮各状态、Mock 报名/签到/统计规则。
 - E2E 覆盖：流程一（student3 对“校园歌手大赛初赛”重新报名 → 我的报名 → 取消 → 再次重新报名）；流程二（管理员新建并发布活动 → student1 报名 → 签到 → 统计 100% → 重复签到接口 40905）。
 
+## 线上与云数据库验证（2026-12-23）
+
+| 项目 | 地址 / 环境 | 结果 | 记录文件 |
+|---|---|---|---|
+| 云数据库 | TiDB Cloud Serverless（MySQL 兼容，AWS Tokyo） | seed 成功；`pytest` 44 passed；E2E 2 passed | `tidb-mysql-checks.txt`、`e2e-playwright-tidb.txt` |
+| 线上后端 | https://campushub-api-25is.onrender.com | `/api/v1/health` 正常；管理员登录、`/auth/me` 正常 | — |
+| 线上前端 | https://campushub-web-x6bm.onrender.com | 线上 Playwright 两条核心流程 2 passed | `e2e-playwright-online.txt` |
+| 线上截图 | `docs/evidence/screenshots/online-*.png` | 首页、活动管理、详情、报名与签到、数据统计、学生端 | — |
+
+线上运行中发现并修复的缺陷：Render 容器时区为 UTC，原 JWT `iat/exp` 使用 naive 北京时间 `.timestamp()` 导致签发即被判为未来时间、接口返回 40101；已改为真实 UTC 时间戳并补充回归断言（提交 `e684b8f` / `d28425e`），重新部署后线上登录与 E2E 通过。
+
 ## 尚未完成（需要人工/外部资源）
 
-- 云 MySQL 8 实机联调：本机无 MySQL，未在真实 MySQL 上执行 DDL 与并发 `FOR UPDATE` 验证。
-- 在线部署：需要云平台账号与 MySQL 实例，部署步骤见 `docs/DEPLOYMENT.md`；部署完成后把线上 URL、截图与验收记录补充到本目录，并更新 README 在线地址。
-- 项目文档与个人报告：需按小组真实过程填写模板（模板内含 AI 代填标记要求，不能由 AI 一次性代写）。
+- 线上演示数据清理：E2E 在云端 `campus_hub` 留下了测试活动（标题含 “E2E 签到流程活动”），正式演示前建议经确认后重新执行一次 seed 恢复基线。
+- 项目文档与个人报告：需按小组真实过程填写模板（模板内含 AI 代填标记要求，不能由 AI 一次性代写）；草稿见 `docs/doc_drafts/`，【待确认】项需成员补齐。

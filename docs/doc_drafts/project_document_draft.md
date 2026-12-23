@@ -56,7 +56,7 @@
 | A3 | 每个错误码都有对应触发场景与测试 | `backend/tests/` 与 `frontend/tests/unit/`；`docs/API.md §1.2` |
 | A4 | 后端 44 条、前端 28 条单元测试全部通过，E2E 2 条全部通过 | `docs/evidence/backend-checks.txt`、`frontend-checks.txt`、`e2e-playwright.txt` |
 | A5 | ESLint、Prettier、Ruff 检查全部通过，前端构建成功 | `docs/evidence/*.txt` |
-| A6 | 线上地址可访问并完成两条流程 | 部署后补充线上 URL 与验收截图到 `docs/evidence/`（完成时间：【待确认】） |
+| A6 | 线上地址可访问并完成两条流程 | 线上前端 https://campushub-web-x6bm.onrender.com ，后端 https://campushub-api-25is.onrender.com ，Playwright 线上 E2E 2 passed（`docs/evidence/e2e-playwright-online.txt`、`screenshots/online-*.png`） |
 
 ## 二、产品设计与系统架构
 
