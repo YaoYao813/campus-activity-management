@@ -1,0 +1,25 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*.local
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+playwright-report/
+test-results/
+*.log
+*.db
+*.sqlite3
+.DS_Store
+.idea/
+.vscode/
+
+# 课程原始材料（不纳入项目仓库）
+/Web编程期末大作业_*.docx
+/Web编程期末大作业说明.pptx
+/docs.zip
+/859202ed21fac7653864028923a9e95c.png
