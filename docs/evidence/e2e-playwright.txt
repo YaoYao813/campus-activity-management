@@ -1,0 +1,9 @@
+# 执行日期：2026-12-23 ｜ 执行环境：SQLite 种子库 + 真实后端(127.0.0.1:8001) + 前端真实模式(127.0.0.1:5173)
+# 命令：cd e2e && npx playwright test
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests\checkin-stats-flow.spec.js:5:1 › 核心流程二：新建发布 → 报名 → 签到 → 统计 → 重复签到被拒 (2.9s)
+  ✓  2 tests\registration-flow.spec.js:7:1 › 核心流程一：报名 → 我的报名 → 取消 → 重新报名 (2.4s)
+
+  2 passed (5.6s)
