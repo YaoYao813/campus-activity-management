@@ -1,0 +1,17 @@
+# 执行日期：2026-12-23 ｜ 数据库：TiDB Cloud Serverless (MySQL 兼容, 8.0.11-TiDB-v8.5.3-serverless, AWS Tokyo)
+# 连接方式：TLS（ssl_verify_cert=true, ssl_verify_identity=true），连接串与密码仅保存在本地 backend/.env（不入库）
+
+$ python -m app.db.seed
+种子数据写入完成：4 个用户、4 个活动、4 条报名、2 条签到
+
+$ TEST_DATABASE_URL=<campus_hub_test> python -m pytest -q
+44 passed, 1 warning in 406.93s (0:06:46)
+
+# 端到端（后端连接 TiDB，前端真实后端模式）：
+$ cd e2e && npx playwright test
+Running 2 tests using 1 worker
+  ✓ 1 tests\checkin-stats-flow.spec.js:5:1 › 核心流程二：新建发布 → 报名 → 签到 → 统计 → 重复签到被拒 (13.9s)
+  ✓ 2 tests\registration-flow.spec.js:7:1 › 核心流程一：报名 → 我的报名 → 取消 → 重新报名 (10.7s)
+  2 passed (25.0s)
+
+结论：数据库建表（四张表、外键、唯一约束、CHECK）、种子数据、44 条后端单元测试与 2 条 E2E 均在真实 MySQL 兼容云数据库上通过。
