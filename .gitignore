@@ -23,3 +23,6 @@ test-results/
 /Web编程期末大作业说明.pptx
 /docs.zip
 /859202ed21fac7653864028923a9e95c.png
+
+.tidb_password
+backend/.tidb_password

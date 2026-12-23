@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests\checkin-stats-flow.spec.js:5:1 › 核心流程二：新建发布 → 报名 → 签到 → 统计 → 重复签到被拒 (13.9s)
+  ✓  2 tests\registration-flow.spec.js:7:1 › 核心流程一：报名 → 我的报名 → 取消 → 重新报名 (10.7s)
+
+  2 passed (25.0s)
